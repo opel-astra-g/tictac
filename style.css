@@ -1,0 +1,42 @@
+:root {
+    --oszlopSzam: 3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#grid-body {
+    display: grid;
+    grid-template-columns: repeat(var(--oszlopSzam), 1fr);
+    gap: 20px;
+}
+
+main {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid black;
+}
+
+#grid-body div {
+    border: 2px solid black;
+    aspect-ratio: 1/1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 100px;
+}
+
+#grid-body div:hover {
+    background-color: rgb(173, 173, 173);
+}
+
+#options {
+    margin-top: 10px;
+}
+
+#jelenlegiJatekos {
+    text-transform: capitalize;
+}

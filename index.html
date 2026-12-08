@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kis Csaba D.</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Tic-Tac-Toe</h1>
+        <p>Az <span id="jelenlegiJatekos">X</span> játékos következik!</p>
+        <div id="grid-body"></div>
+        <div id="options">
+            <div>
+                <label for="szelesseg">Szélesség: </label>
+                <input type="range" name="szelesseg" id="szelesseg" value="3" min="2" max="10" step="1">
+            </div>
+            <div>
+                <label for="magassag">Magasság: </label>
+                <input type="range" name="magassag" id="magassag" value="3" min="2" max="10" step="1">
+            </div>
+            <input type="button" id="ujJatek" value="Új játék">
+        </div>
+    </main>
+</body>
+</html>
