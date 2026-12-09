@@ -2,66 +2,70 @@ const gridBody = document.getElementById("grid-body")
 const jelenlegiJatekosSpan = document.getElementById("jelenlegiJatekos")
 let jelenlegiJatekos = "x"
 
-let oszlopSzam = document.getElementById("szelesseg").value
-let sorSzam = document.getElementById("magassag").value
-let kockak = ""
-document.documentElement.style.setProperty('--oszlopSzam', oszlopSzam);
 
-rajz()
-logika()
+ujJatek()
 
-document.getElementById("ujJatek").addEventListener("click", function(){
-    oszlopSzam = document.getElementById("szelesseg").value
-    sorSzam = document.getElementById("magassag").value
-    rajz()
-    logika()
-})
+document.getElementById("ujJatek").addEventListener("click", ujJatek)
 
-function rajz() {
+function ujJatek(){
+    let szelesseg = document.getElementById("szelesseg").value
+    let kockak = gridRajz(szelesseg)
+    let kockakDom = document.querySelectorAll("#grid-body div")
+    
+    for (let i = 0; i < kockak.length; i++) {
+        kockakDom[i].addEventListener("click", () => logika(szelesseg, kockak, kockakDom, i))
+    }
+}
+
+function gridRajz(szelesseg) {
     let mezok = ""
-    for (let i = 0; i < oszlopSzam; i++) {
-        for (let o = 0; o < sorSzam; o++) {
-            mezok += '<div></div>';
-        }
+    let kockak = []
+
+    for (let i = 0; i < szelesseg*szelesseg; i++) {
+        mezok += '<div></div>';
+        kockak[i] = "-"
     }
 
-    document.documentElement.style.setProperty('--oszlopSzam', oszlopSzam);
+    document.documentElement.style.setProperty('--oszlopSzam', szelesseg);
     gridBody.innerHTML = mezok
 
-    kockak = document.querySelectorAll("#grid-body div")
+    return kockak;
 }
 
-function logika() {
-    for (let i = 0; i < kockak.length; i++) {
-        kockak[i].addEventListener("click", function(){
-            if (kockak[i].textContent == "") { 
-                if (jelenlegiJatekos == "x") {
-                    kockak[i].textContent = "x";
-                    jelenlegiJatekos = "o";
+function logika(szelesseg, kockak, kockakDom, gombIndex) {
+    if (kockak[gombIndex] == "-") {
+        kockakDom[gombIndex].textContent = jelenlegiJatekos
+        kockak[gombIndex] = jelenlegiJatekos
 
-                } else if (jelenlegiJatekos == "o") {
-                    kockak[i].textContent = "o";
-                    jelenlegiJatekos = "x";
-                }
+        if (jelenlegiJatekos == "x") {
+            jelenlegiJatekos = "o"
+        } else {
+            jelenlegiJatekos = "x"
+        }
+        jelenlegiJatekosSpan.textContent = jelenlegiJatekos
+        
+        
+
+        let sorok = []
+        let oszlopok = []
+        let sor = ""
+        let oszlop = ""
+
+        for (let i = 0; i < szelesseg; i++) {
+            sor = ""
+            oszlop = ""
+            for (let o = 0; o < szelesseg; o++) {
+                sor += kockak[szelesseg*i + o]
+                oszlop += kockak[i + szelesseg*o]
             }
-            jelenlegiJatekosSpan.textContent = jelenlegiJatekos;
-            jatekVegeCsekk()
-        })
+            sorok[i] = sor
+            oszlopok[i] = oszlop
+        }
+
+        console.log("Sorok:")
+        console.log(sorok)
+
+        console.log("Oszlopok:")
+        console.log(oszlopok)
     }
 }
-
-/*
-function jatekVegeCsekk() {
-    console.log("Oszlopszám: " + oszlopSzam + ", Sorszám: " + sorSzam)
-
-    let sor = "";
-    for (let i = 0; i < oszlopSzam; i++) {
-
-        sor += kockak[i].textContent;
-        sor += kockak[i+].textContent;
-
-
-    }
-    console.log(sor)
-}
-*/
