@@ -65,6 +65,21 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
         console.log("Sorok:")
         console.log(sorok)
 
+        let firstChar = sor[0]
+        let noWin = false
+
+        if (firstChar !== "-") {
+            for (let i = 1; i < sor.length  && !noWin; i++) {
+                if (sor[i] !== firstChar) {
+                    noWin = true
+                }
+            }
+            if (!noWin) {
+                console.log(sor[0] + " nyer")
+            }
+        }
+
+
         console.log("Oszlopok:")
         console.log(oszlopok)
     }
