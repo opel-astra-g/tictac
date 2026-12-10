@@ -84,12 +84,41 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
             oszlopok[i] = oszlop
         }
 
-        console.log("Sorok:")
-        console.log(sorok)
+        let atlok = []
+        let atlo = ""
 
-        console.log("Oszlopok:")
-        console.log(oszlopok)
+        for (let i = 0; i < szelesseg*szelesseg; i += Number(szelesseg)+1) {
+            atlo += kockak[i]
+        }
+        atlok[0] = atlo
 
+        nyertes = ellenorzes(atlo)
+        if (nyertes) {
+            jatekVege = true;
+            statusz.innerHTML = `A ${nyertes} nyert!`
+        }
+
+
+        atlo = ""
+        for (let i = szelesseg-1; i < szelesseg*szelesseg-1; i += Number(szelesseg)-1) {
+            atlo += kockak[i]
+        }
+        atlok[1] = atlo
+
+        nyertes = ellenorzes(atlo)
+        if (nyertes) {
+            jatekVege = true;
+            statusz.innerHTML = `A ${nyertes} nyert!`
+        }
+
+        // console.log("Sorok:")
+        // console.log(sorok)
+
+        // console.log("Oszlopok:")
+        // console.log(oszlopok)
+
+        // console.log("Átlók:")
+        // console.log(atlok)
     }
 }
 
