@@ -113,7 +113,7 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
         }
 
         let vanSzabad = false;
-        for (let i = 0; i < kockak.length && !jatekVege; i++) {
+        for (let i = 0; i < kockak.length; i++) {
             if (kockak[i] == "-") {
                 vanSzabad = true;
             }
