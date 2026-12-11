@@ -9,11 +9,12 @@
 #grid-body {
     display: grid;
     grid-template-columns: repeat(var(--oszlopSzam), 1fr);
-    gap: 20px;
+    gap: 10px;
 }
 
 main {
-    max-width: 600px;
+    max-width: clamp(30vw, 400px, 100vw);
+    width: 100%;
     margin: auto;
     padding: 20px;
     border: 2px solid black;
@@ -26,7 +27,10 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 100px;
+}
+
+#grid-body div img {
+    width: 100%;
 }
 
 #grid-body div:hover {

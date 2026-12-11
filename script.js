@@ -42,7 +42,7 @@ function gridRajz(szelesseg) {
 
 function logika(szelesseg, kockak, kockakDom, gombIndex) {
     if (kockak[gombIndex] == "-" && !jatekVege) {
-        kockakDom[gombIndex].textContent = jelenlegiJatekos
+        kockakDom[gombIndex].innerHTML = `<img src="${jelenlegiJatekos}.png" alt="${jelenlegiJatekos} jel">`
         kockak[gombIndex] = jelenlegiJatekos
 
         if (jelenlegiJatekos == "x") {
@@ -100,6 +100,7 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
 
 
         atlo = ""
+        
         for (let i = szelesseg-1; i < szelesseg*szelesseg-1; i += Number(szelesseg)-1) {
             atlo += kockak[i]
         }
@@ -110,6 +111,19 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
             jatekVege = true;
             statusz.innerHTML = `A ${nyertes} nyert!`
         }
+
+        let vanSzabad = false;
+        for (let i = 0; i < kockak.length && !jatekVege; i++) {
+            if (kockak[i] == "-") {
+                vanSzabad = true;
+            }
+        }
+
+        if (!vanSzabad) {
+            jatekVege= true;
+            statusz.innerHTML = "Döntetlen"
+        }
+
 
         // console.log("Sorok:")
         // console.log(sorok)
