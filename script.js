@@ -119,7 +119,7 @@ function logika(szelesseg, kockak, kockakDom, gombIndex) {
             }
         }
 
-        if (!vanSzabad) {
+        if (!vanSzabad && !jatekVege) {
             jatekVege= true;
             statusz.innerHTML = "Döntetlen"
         }
